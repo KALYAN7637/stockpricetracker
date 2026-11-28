@@ -1,0 +1,20 @@
+[
+  {
+    "ticker": "PACEDIGITK.NS",
+    "name": "PACEDIGITK",
+    "added_price": 168.0,
+    "buy": 162.0,
+    "sell": null,
+    "note": "",
+    "added_on": "2026-11-28",
+    "added_by": "kalyan",
+    "current": 168.0,
+    "current_at": "2026-11-28 16:05",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "price": 168.0
+      }
+    ]
+  }
+]
