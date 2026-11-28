@@ -67,6 +67,7 @@ def login_page():
 user = auth.current_user()
 if not user:
     nav = st.navigation([st.Page(login_page, title="Log in", icon="🔐")])
+    
 else:
     sidebar_account()
     owner_pages = [

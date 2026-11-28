@@ -2,6 +2,8 @@
 import altair as alt
 import pandas as pd
 import streamlit as st
+import streamlit as st
+import yfinance as yf
 
 from tracker import auth, storage
 from tracker.config import USERS
@@ -41,7 +43,7 @@ def render_consolidated():
     user = require_login()
     st.title("📊 Consolidated overview")
     st.caption("All portfolios in one place. This page is read-only — updates happen on each person's page.")
-
+    
     near = st.sidebar.slider("'Near' threshold %", 1, 10, 3)
     portfolios = storage.load_all()
     quotes, failed, fetched = _quotes_for(w["ticker"] for items in portfolios.values() for w in items)
@@ -93,6 +95,49 @@ def render_owner_page(owner):
     user = require_login()
     prof = USERS[owner]
     editable = can_edit(user, owner)
+
+
+    st.header('Get Current Price')
+    def get_stock_price(symbol):
+        try:
+            stock = yf.Ticker(symbol)
+            data = stock.history(period="1d", interval="1m")
+
+            if data.empty:
+                return None
+
+            price = data["Close"].dropna().iloc[-1]
+            return round(float(price), 2)
+
+        except Exception as e:
+            st.error(f"Error fetching stock price: {e}")
+            return None
+
+
+    # Stock input
+    symbol = st.text_input(
+        "Enter Stock Symbol",
+        value="RELIANCE.NS",
+        placeholder="Example: TCS.NS"
+    )
+
+    if st.button("Get Current Price"):
+        symbol = symbol.upper().strip()
+
+        with st.spinner("Fetching stock price..."):
+            price = get_stock_price(symbol)
+
+        if price is not None:
+            st.metric(
+                label=f"{symbol} Latest Available Price",
+                value=f"₹ {price:,.2f}"
+            )
+        else:
+            st.error("Stock price unavailable. Check the symbol or try again.")
+
+
+
+
     st.title(f"{prof['icon']} {prof['name']}'s stocks")
     if editable:
         who = "your page" if user["username"] == owner else f"{prof['name']}'s page as admin"

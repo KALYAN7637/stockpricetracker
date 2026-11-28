@@ -16,5 +16,41 @@
         "price": 168.0
       }
     ]
+  },
+  {
+    "ticker": "KFINTECH.NS",
+    "name": "KFINTECH",
+    "added_price": 989.0,
+    "buy": 780.0,
+    "sell": null,
+    "note": "",
+    "added_on": "2026-11-28",
+    "added_by": "kalyan",
+    "current": 989.0,
+    "current_at": "2026-11-28 17:07",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "price": 989.0
+      }
+    ]
+  },
+  {
+    "ticker": "KOTAKBANK.NS",
+    "name": "KOTAKBANK",
+    "added_price": 500.0,
+    "buy": 450.0,
+    "sell": null,
+    "note": "",
+    "added_on": "2026-11-28",
+    "added_by": "kalyan",
+    "current": 500.0,
+    "current_at": "2026-11-28 17:08",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "price": 500.0
+      }
+    ]
   }
 ]
